@@ -34,3 +34,24 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .env.local
+# Node and build artifacts
+node_modules/
+.next/
+
+# Environment files
+.env.local
+.env.*
+
+# Editor / OS
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+build/
+dist/
+coverage/
+out/
+
+# Logs
+*.log
