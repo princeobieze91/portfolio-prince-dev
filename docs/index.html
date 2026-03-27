@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prince Favour Obieze — Portfolio (Static GitHub Pages)</title>
+  <meta name="description" content="Static portfolio for Prince Favour Obieze showing projects, experience and skills." />
+  <style>
+    :root{
+      --bg:#f7f7f7; --card:#fff; --text:#1f2937; --muted:#6b7280; --accent:#0f62fe;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Arial, Helvetica, sans-serif}
+    header{position:sticky;top:0;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.05);padding:20px 16px}
+    nav{display:flex;gap:14px;align-items:center;justify-content:space-between;max-width:1000px;margin:0 auto}
+    .brand{font-weight:700;font-size:1.25rem}
+    a{color:var(--accent);text-decoration:none}
+    main{max-width:1000px;margin:40px auto;padding:0 16px}
+    section{background:var(--card);border-radius:12px;padding:20px 24px;margin:20px 0;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+    h2{margin:0 0 8px;font-size:1.25rem}
+    p{margin:0 0 8px;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+    .card{border:1px solid #eee;border-radius:8px;padding:12px}
+    @media (max-width: 700px){
+      nav{flex-wrap:wrap;gap:8px}
+      main{margin:0}
+      .grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="brand">Prince Favour Obieze</div>
+      <div>
+        <a href="#about">About</a> |
+        <a href="#experience">Experience</a> |
+        <a href="#projects">Projects</a> |
+        <a href="#skills">Skills</a> |
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section id="home" aria-label="Intro">
+      <h2>Hi, I’m Prince Favour Obieze</h2>
+      <p>Full stack developer focused on building scalable web applications with modern front-end experiences.</p>
+    </section>
+
+    <section id="about" aria-label="About">
+      <h2>About</h2>
+      <p>Seasoned software engineer with a passion for crafting delightful user interfaces and robust backend services. I enjoy turning complex problems into simple, maintainable solutions.</p>
+    </section>
+
+    <section id="experience" aria-label="Experience">
+      <h2>Experience</h2>
+      <div class="grid">
+        <div class="card">
+          <strong>Senior Frontend Engineer</strong>
+          <p>Led UI development for large-scale SaaS product, shipping design systems and accessible components.</p>
+        </div>
+        <div class="card">
+          <strong>Backend Engineer</strong>
+          <p>Designed APIs and data models for high-performance services with Node.js and PostgreSQL.</p>
+        </div>
+        <div class="card">
+          <strong>Full-Stack Developer</strong>
+          <p>Built end-to-end features for multi-tenant platforms with a focus on DX and performance.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" aria-label="Projects">
+      <h2>Projects</h2>
+      <div class="grid">
+        <div class="card">
+          <strong>E-Commerce Platform</strong>
+          <p>Full-stack shop with inventory, payments, and admin dashboard.</p>
+        </div>
+        <div class="card">
+          <strong>Task Management</strong>
+          <p>Real-time collaboration tool for teams.</p>
+        </div>
+        <div class="card">
+          <strong>Real Estate</strong>
+          <p>Property listings with maps and search features.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" aria-label="Skills">
+      <h2>Skills</h2>
+      <div class="grid">
+        <div class="card">React</div>
+        <div class="card">Next.js</div>
+        <div class="card">Node.js</div>
+        <div class="card">TypeScript</div>
+        <div class="card">Tailwind CSS</div>
+        <div class="card">SQL / PostgreSQL</div>
+      </div>
+    </section>
+
+    <section id="contact" aria-label="Contact">
+      <h2>Contact</h2>
+      <p>Interested in collaborating? Reach me at <a href="mailto:prince@example.com">prince@example.com</a>.</p>
+    </section>
+  </main>
+</body>
+</html>
