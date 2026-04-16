@@ -1,73 +1,53 @@
-'use client';
+ 'use client';
 
 import { motion } from 'framer-motion';
-import { ExternalLink, Github, Globe, ShoppingCart, Database, Building2, Smartphone } from 'lucide-react';
+import Image from 'next/image';
+import { ExternalLink, Github } from 'lucide-react';
+import { PROJECTS } from '../data/projects';
+import { useEffect, useMemo, useState } from 'react';
 
-const Projects = () => {
-  const projects = [
-    {
-      title: 'E-Commerce Platform',
-      description: 'A full-stack e-commerce solution with real-time inventory management, secure payment processing, and admin dashboard.',
-      technologies: ['React', 'Next.js', 'Node.js', 'PostgreSQL', 'Stripe', 'Redis'],
-      image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=600&fit=crop',
-      liveUrl: '#',
-      githubUrl: '#',
-      category: 'Full Stack',
-      icon: <ShoppingCart className="w-6 h-6" />,
-    },
-    {
-      title: 'Task Management System',
-      description: 'Collaborative project management tool with real-time updates, team collaboration features, and productivity analytics.',
-      technologies: ['React', 'TypeScript', 'Express', 'MongoDB', 'Socket.io', 'JWT'],
-      image: 'https://images.unsplash.com/photo-1611224923853-80b023f02d79?w=800&h=600&fit=crop',
-      liveUrl: '#',
-      githubUrl: '#',
-      category: 'Web App',
-      icon: <Building2 className="w-6 h-6" />,
-    },
-    {
-      title: 'Real Estate Platform',
-      description: 'Modern property listing and management platform with advanced search, virtual tours, and mortgage calculator.',
-      technologies: ['Next.js', 'Tailwind CSS', 'Prisma', 'PostgreSQL', 'AWS S3', 'Mapbox'],
-      image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&h=600&fit=crop',
-      liveUrl: '#',
-      githubUrl: '#',
-      category: 'Full Stack',
-      icon: <Globe className="w-6 h-6" />,
-    },
-    {
-      title: 'Healthcare Dashboard',
-      description: 'Comprehensive healthcare analytics dashboard for patient data visualization and medical records management.',
-      technologies: ['React', 'D3.js', 'Python', 'FastAPI', 'PostgreSQL', 'Docker'],
-      image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&h=600&fit=crop',
-      liveUrl: '#',
-      githubUrl: '#',
-      category: 'Dashboard',
-      icon: <Database className="w-6 h-6" />,
-    },
-    {
-      title: 'Social Media App',
-      description: 'Mobile-first social networking application with real-time messaging, content sharing, and engagement features.',
-      technologies: ['React Native', 'Firebase', 'Node.js', 'MongoDB', 'Redux', 'WebSocket'],
-      image: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&h=600&fit=crop',
-      liveUrl: '#',
-      githubUrl: '#',
-      category: 'Mobile App',
-      icon: <Smartphone className="w-6 h-6" />,
-    },
-    {
-      title: 'Portfolio Website Builder',
-      description: 'Drag-and-drop website builder allowing users to create stunning portfolio websites with customizable templates.',
-      technologies: ['React', 'TypeScript', 'Node.js', 'MongoDB', 'AWS', 'Cloudinary'],
-      image: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=800&h=600&fit=crop',
-      liveUrl: '#',
-      githubUrl: '#',
-      category: 'Web App',
-      icon: <Globe className="w-6 h-6" />,
-    },
-  ];
+type Props = {};
+
+const Projects = ({}: Props) => {
+  // Projects data is now driven from data/projects.tsx
+  const [projects] = useState(PROJECTS);
+  // Basic client-side filters
+  const [categoryFilter, setCategoryFilter] = useState<string>('All');
+  const [techFilter, setTechFilter] = useState<string>('All');
+  const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
+  const [modalOpen, setModalOpen] = useState(false);
+
+  const categories = useMemo(() => {
+    const set = new Set<string>();
+    projects.forEach((p) => set.add(p.category));
+    return ['All', ...Array.from(set)];
+  }, [projects]);
+
+  const techs = useMemo(() => {
+    const set = new Set<string>();
+    projects.forEach((p) => p.technologies.forEach((t) => set.add(t)));
+    return ['All', ...Array.from(set)];
+  }, [projects]);
+
+  const filtered = useMemo(() => {
+    return projects.filter((p) => {
+      const cOk = categoryFilter === 'All' || p.category === categoryFilter;
+      const tOk = techFilter === 'All' || p.technologies.includes(techFilter);
+      return cOk && tOk;
+    });
+  }, [projects, categoryFilter, techFilter]);
+
+  const openModal = (slug: string) => {
+    setSelectedSlug(slug);
+    setModalOpen(true);
+  };
+
+  const modalRef = (ref: HTMLElement | null) => {
+    if (ref) ref.focus();
+  };
 
   return (
+    <>
     <section id="projects" className="py-20 bg-white dark:bg-dark-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -83,8 +63,40 @@ const Projects = () => {
           </p>
         </motion.div>
 
+        {/* Filters */}
+        <div className="mb-6 grid grid-cols-2 md:grid-cols-4 gap-4 items-center">
+          <select
+            aria-label="Filter by category"
+            value={categoryFilter}
+            onChange={(e) => setCategoryFilter(e.target.value)}
+            className="px-3 py-2 border rounded"
+          >
+            {categories.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+          </select>
+          <select
+            aria-label="Filter by technology"
+            value={techFilter}
+            onChange={(e) => setTechFilter(e.target.value)}
+            className="px-3 py-2 border rounded"
+          >
+            {techs.map((t) => (
+              <option key={t} value={t}>
+                {t}
+              </option>
+            ))}
+          </select>
+          <span className="self-center text-sm text-gray-500" aria-live="polite">
+            {filtered.length} of {projects.length} projects
+          </span>
+          <span />
+        </div>
+
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project, index) => (
+          {filtered.map((project, index) => (
             <motion.div
               key={project.title}
               initial={{ opacity: 0, y: 50 }}
@@ -95,11 +107,7 @@ const Projects = () => {
             >
               {/* Project Image */}
               <div className="relative h-48 overflow-hidden">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
-                />
+                <Image src={project.image} alt={project.title} fill style={{ objectFit: 'cover' }} />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 
                 {/* Category Badge */}
@@ -154,6 +162,16 @@ const Projects = () => {
                     </span>
                   ))}
                 </div>
+                <div className="mt-4">
+                  <button
+                    type="button"
+                    onClick={() => openModal(project.slug)}
+                    className="text-sm text-primary-600 hover:underline focus:outline-none"
+                    aria-label={`View details for ${project.title}`}
+                  >
+                    View Details
+                  </button>
+                </div>
               </div>
             </motion.div>
           ))}
@@ -179,6 +197,51 @@ const Projects = () => {
         </motion.div>
       </div>
     </section>
+    {modalOpen && (
+      <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50" role="dialog" aria-modal="true" aria-label="Project Details" onClick={() => setModalOpen(false)}>
+        <div
+          className="bg-white dark:bg-dark-800 rounded shadow-lg max-w-xl w-full mx-4 p-6"
+          ref={modalRef}
+          tabIndex={-1}
+          onClick={(e) => e.stopPropagation()}
+        >
+          {(() => {
+            const proj = projects.find((p) => p.slug === selectedSlug);
+            if (!proj) return null;
+            return (
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-xl font-semibold">{proj.title}</h3>
+                  <button aria-label="Close details" onClick={() => setModalOpen(false)} className="text-gray-600">✕</button>
+                </div>
+                <p className="mb-4 text-sm text-gray-700 dark:text-gray-200">{proj.description}</p>
+                <div className="mb-4">
+                  <strong>Tech:</strong>
+                  <div className="flex flex-wrap gap-2 mt-2">
+                    {proj.technologies.map((t) => (
+                      <span key={t} className="px-2 py-1 bg-primary-100 text-primary-700 text-xs rounded-full">{t}</span>
+                    ))}
+                  </div>
+                </div>
+                <div className="flex gap-4 items-center">
+                  {proj.liveUrl && (
+                    <a href={proj.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary inline-flex items-center gap-2">
+                      <ExternalLink className="w-5 h-5" /> Live
+                    </a>
+                  )}
+                  {proj.githubUrl && (
+                    <a href={proj.githubUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary inline-flex items-center gap-2">
+                      <Github className="w-5 h-5" /> Source
+                    </a>
+                  )}
+                </div>
+              </div>
+            );
+          })()}
+        </div>
+      </div>
+    )}
+    </>
   );
 };
 

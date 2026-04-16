@@ -2,14 +2,10 @@
 
 import { motion } from 'framer-motion';
 import { 
-  Code2, 
   Database, 
-  Globe, 
   Server, 
   Layout, 
   Terminal,
-  Smartphone,
-  Cloud
 } from 'lucide-react';
 
 const Skills = () => {

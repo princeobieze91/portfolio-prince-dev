@@ -1,6 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
 
+const CONTACT_EMAIL = 'princeobieze91@gmail.com';
+
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
 export async function POST(request: NextRequest) {
   try {
     const key = process.env.RESEND_API_KEY;
@@ -28,11 +39,17 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Sanitize inputs before embedding in HTML
+    const safeName = escapeHtml(String(name));
+    const safeEmail = escapeHtml(String(email));
+    const safeSubject = escapeHtml(String(subject));
+    const safeMessage = escapeHtml(String(message));
+
     // Send email using Resend
     const data = await resend.emails.send({
-      from: 'Portfolio Contact Form <onboarding@resend.dev>', // Free tier uses this domain
-      to: ['princeobieze91@gmail.com'], // Your email where you want to receive notifications
-      subject: `New Contact Form Submission: ${subject}`,
+      from: 'Portfolio Contact Form <onboarding@resend.dev>',
+      to: [CONTACT_EMAIL],
+      subject: `New Contact Form Submission: ${safeSubject}`,
       html: `
         <!DOCTYPE html>
         <html>
@@ -51,29 +68,29 @@ export async function POST(request: NextRequest) {
           <body>
             <div class="container">
               <div class="header">
-                <h1 style="margin: 0;">📬 New Contact Form Submission</h1>
+                <h1 style="margin: 0;">New Contact Form Submission</h1>
               </div>
               <div class="content">
                 <div class="field">
-                  <span class="label">👤 Name:</span>
-                  <div class="value">${name}</div>
+                  <span class="label">Name:</span>
+                  <div class="value">${safeName}</div>
                 </div>
                 <div class="field">
-                  <span class="label">📧 Email:</span>
-                  <div class="value">${email}</div>
+                  <span class="label">Email:</span>
+                  <div class="value">${safeEmail}</div>
                 </div>
                 <div class="field">
-                  <span class="label">📝 Subject:</span>
-                  <div class="value">${subject}</div>
+                  <span class="label">Subject:</span>
+                  <div class="value">${safeSubject}</div>
                 </div>
                 <div class="field">
-                  <span class="label">💬 Message:</span>
-                  <div class="value" style="white-space: pre-wrap;">${message}</div>
+                  <span class="label">Message:</span>
+                  <div class="value" style="white-space: pre-wrap;">${safeMessage}</div>
                 </div>
               </div>
               <div class="footer">
                 <p>This message was sent from your portfolio contact form.</p>
-                <p>Sent on behalf of ${name} (${email})</p>
+                <p>Sent on behalf of ${safeName} (${safeEmail})</p>
               </div>
             </div>
           </body>

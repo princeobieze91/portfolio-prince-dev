@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Menu, X, Code2 } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -76,6 +76,7 @@ const Navbar = () => {
       </div>
 
       {/* Mobile Menu */}
+      <AnimatePresence>
       {isOpen && (
         <motion.div
           initial={{ opacity: 0, y: -20 }}
@@ -104,6 +105,7 @@ const Navbar = () => {
           </div>
         </motion.div>
       )}
+      </AnimatePresence>
     </nav>
   );
 };
