@@ -6,6 +6,14 @@ import { Briefcase, Code, Award } from 'lucide-react';
 const Experience = () => {
   const experiences = [
     {
+      role: 'Remote Developer & Admin Support',
+      company: 'Servexa Limited',
+      period: '2025 - Present',
+      description: 'Providing remote development and administrative support for UK facilities management operations. Managing technical infrastructure and supporting business operations.',
+      type: 'work',
+      technologies: ['Full Stack', 'Admin Support', 'Remote'],
+    },
+    {
       role: 'Senior Full Stack Developer',
       company: 'Tech Innovations Inc.',
       period: '2023 - Present',

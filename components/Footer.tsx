@@ -25,7 +25,7 @@ const Footer = () => {
           <div>
             <h4 className="text-lg font-semibold mb-4">Quick Links</h4>
             <ul className="space-y-2">
-              {['Home', 'About', 'Skills', 'Projects', 'Experience', 'Contact'].map((item) => (
+              {['Home', 'About', 'Skills', 'Projects', 'Experience', 'Certificates', 'Contact'].map((item) => (
                 <li key={item}>
                   <a
                     href={`#${item.toLowerCase()}`}
@@ -58,9 +58,27 @@ const Footer = () => {
             © {currentYear} Prince Favour Obieze. All rights reserved.
           </p>
           
-          <p className="text-dark-400 text-sm flex items-center gap-2">
-            Made with <Heart className="w-4 h-4 text-red-500 fill-red-500" /> using Next.js & Tailwind CSS
-          </p>
+          <div className="flex items-center gap-6">
+            <a
+              href="https://www.linkedin.com/in/prince-obieze-148aa9407"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-dark-400 hover:text-primary-400 transition-colors text-sm"
+            >
+              LinkedIn
+            </a>
+            <a
+              href="https://xguardblog.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-dark-400 hover:text-primary-400 transition-colors text-sm"
+            >
+              Blog
+            </a>
+            <p className="text-dark-400 text-sm flex items-center gap-2">
+              Made with <Heart className="w-4 h-4 text-red-500 fill-red-500" /> using Next.js & Tailwind CSS
+            </p>
+          </div>
         </div>
       </div>
     </footer>
