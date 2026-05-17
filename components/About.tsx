@@ -2,8 +2,24 @@
 
 import { motion } from 'framer-motion';
 import { User, Code, Heart, Lightbulb } from 'lucide-react';
+import { useEffect } from 'react';
 
 const About = () => {
+  useEffect(() => {
+    // Load LinkedIn badge script
+    const script = document.createElement('script');
+    script.src = 'https://platform.linkedin.com/badges/js/profile.js';
+    script.async = true;
+    script.defer = true;
+    document.body.appendChild(script);
+
+    return () => {
+      // Cleanup script on unmount
+      if (document.body.contains(script)) {
+        document.body.removeChild(script);
+      }
+    };
+  }, []);
   const features = [
     {
       icon: <User className="w-8 h-8" />,
@@ -65,7 +81,7 @@ const About = () => {
               backend systems, I approach every project with dedication and attention to detail.
             </p>
             
-            <div className="grid grid-cols-2 gap-6">
+            <div className="grid grid-cols-2 gap-6 mb-8">
               <div>
                 <h4 className="text-4xl font-bold text-primary-600 mb-2">3+</h4>
                 <p className="text-dark-600 dark:text-dark-400">Years Experience</p>
@@ -73,6 +89,26 @@ const About = () => {
               <div>
                 <h4 className="text-4xl font-bold text-primary-600 mb-2">20+</h4>
                 <p className="text-dark-600 dark:text-dark-400">Projects Completed</p>
+              </div>
+            </div>
+
+            {/* LinkedIn Badge */}
+            <div className="flex justify-center md:justify-start">
+              <div 
+                className="badge-base LI-profile-badge" 
+                data-locale="en_US" 
+                data-size="large" 
+                data-theme="dark" 
+                data-type="HORIZONTAL" 
+                data-vanity="prince-obieze-148aa9407" 
+                data-version="v1"
+              >
+                <a 
+                  className="badge-base__link LI-simple-link" 
+                  href="https://ng.linkedin.com/in/prince-obieze-148aa9407?trk=profile-badge"
+                >
+                  Prince obieze
+                </a>
               </div>
             </div>
           </motion.div>
