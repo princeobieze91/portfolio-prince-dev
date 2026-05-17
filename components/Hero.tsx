@@ -3,8 +3,24 @@
 import { motion } from 'framer-motion';
 import { ArrowDown, Mail } from 'lucide-react';
 import Link from 'next/link';
+import { useEffect } from 'react';
 
 const Hero = () => {
+  useEffect(() => {
+    // Load LinkedIn badge script
+    const script = document.createElement('script');
+    script.src = 'https://platform.linkedin.com/badges/js/profile.js';
+    script.async = true;
+    script.defer = true;
+    document.body.appendChild(script);
+
+    return () => {
+      // Cleanup script on unmount
+      if (document.body.contains(script)) {
+        document.body.removeChild(script);
+      }
+    };
+  }, []);
   return (
     <section id="home" className="min-h-screen flex items-center justify-center pt-20 relative overflow-hidden">
       {/* Background Gradient */}
@@ -105,10 +121,26 @@ const Hero = () => {
               <div className="absolute inset-0 bg-gradient-to-br from-primary-400 to-primary-600 rounded-3xl transform -rotate-3 opacity-30" />
               <div className="absolute inset-0 bg-white dark:bg-dark-800 rounded-3xl shadow-2xl flex items-center justify-center p-8">
                 <div className="text-center">
-                  <div className="w-48 h-48 mx-auto bg-gradient-to-br from-primary-500 to-primary-700 rounded-full flex items-center justify-center text-white text-6xl font-bold shadow-lg">
-                    PO
+                  {/* LinkedIn Badge */}
+                  <div className="flex justify-center mb-6">
+                    <div 
+                      className="badge-base LI-profile-badge" 
+                      data-locale="en_US" 
+                      data-size="large" 
+                      data-theme="dark" 
+                      data-type="VERTICAL" 
+                      data-vanity="prince-obieze-148aa9407" 
+                      data-version="v1"
+                    >
+                      <a 
+                        className="badge-base__link LI-simple-link" 
+                        href="https://ng.linkedin.com/in/prince-obieze-148aa9407?trk=profile-badge"
+                      >
+                        Prince obieze
+                      </a>
+                    </div>
                   </div>
-                  <div className="mt-6 space-y-2">
+                  <div className="space-y-2">
                     <div className="flex items-center justify-center gap-2 text-dark-700 dark:text-dark-300">
                       <span className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
                       <span className="font-medium">Available for work</span>
