@@ -3,24 +3,8 @@
 import { motion } from 'framer-motion';
 import { ArrowDown, Mail } from 'lucide-react';
 import Link from 'next/link';
-import { useEffect } from 'react';
 
 const Hero = () => {
-  useEffect(() => {
-    // Load LinkedIn badge script
-    const script = document.createElement('script');
-    script.src = 'https://platform.linkedin.com/badges/js/profile.js';
-    script.async = true;
-    script.defer = true;
-    document.body.appendChild(script);
-
-    return () => {
-      // Cleanup script on unmount
-      if (document.body.contains(script)) {
-        document.body.removeChild(script);
-      }
-    };
-  }, []);
   return (
     <section id="home" className="min-h-screen flex items-center justify-center pt-20 relative overflow-hidden">
       {/* Background Gradient */}
@@ -121,24 +105,24 @@ const Hero = () => {
               <div className="absolute inset-0 bg-gradient-to-br from-primary-400 to-primary-600 rounded-3xl transform -rotate-3 opacity-30" />
               <div className="absolute inset-0 bg-white dark:bg-dark-800 rounded-3xl shadow-2xl flex items-center justify-center p-8">
                 <div className="text-center">
-                  {/* LinkedIn Badge */}
+                  {/* Custom LinkedIn Badge */}
                   <div className="flex justify-center mb-6">
-                    <div 
-                      className="badge-base LI-profile-badge" 
-                      data-locale="en_US" 
-                      data-size="large" 
-                      data-theme="dark" 
-                      data-type="VERTICAL" 
-                      data-vanity="prince-obieze-148aa9407" 
-                      data-version="v1"
+                    <a 
+                      href="https://ng.linkedin.com/in/prince-obieze-148aa9407?trk=profile-badge"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="bg-[#0077B5] hover:bg-[#005885] transition-colors duration-300 rounded-lg p-4 shadow-lg group"
                     >
-                      <a 
-                        className="badge-base__link LI-simple-link" 
-                        href="https://ng.linkedin.com/in/prince-obieze-148aa9407?trk=profile-badge"
-                      >
-                        Prince obieze
-                      </a>
-                    </div>
+                      <div className="flex flex-col items-center text-white">
+                        <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
+                          <span className="text-2xl font-bold text-[#0077B5]">PO</span>
+                        </div>
+                        <div className="text-center">
+                          <div className="font-semibold text-sm">Prince Obieze</div>
+                          <div className="text-xs opacity-90">View LinkedIn Profile</div>
+                        </div>
+                      </div>
+                    </a>
                   </div>
                   <div className="space-y-2">
                     <div className="flex items-center justify-center gap-2 text-dark-700 dark:text-dark-300">
